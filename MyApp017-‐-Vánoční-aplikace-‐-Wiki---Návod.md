@@ -222,9 +222,9 @@ Zde jednoduše říkáme, že budeme ukládat objekt WishList, který v sobě ob
 
 **3.AppDataStore.kt (Instance DataStore)**
 
+```Kotlin
     // soubor: app/src/main/java/com/example/myapp017vanocni/AppDataStore.kt
     
-```Kotlin
     // Vytvoří jedinou instanci DataStore pro celou aplikaci
     val Context.wishListStore: DataStore<WishList> by dataStore(
         fileName = "wish_list.pb",
