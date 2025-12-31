@@ -10,7 +10,7 @@ Kde: app/src/main/java/com/example/myapp100semestralka/MainActivity.kt
 
 Logika: Hlavním úkolem MainActivity je hostovat NavHostFragment (kontejner pro ostatní fragmenty) a nastavit horní lištu (Toolbar/ActionBar) tak, aby spolupracovala s navigačním systémem.
 
-
+```
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -38,6 +38,7 @@ class MainActivity : AppCompatActivity() {
         return navController.navigateUp() || super.onSupportNavigateUp()
     }
 }
+```
 
 **Na co se mohou ptát:**
 
@@ -57,7 +58,7 @@ Kde: app/src/main/java/com/example/myapp100semestralka/ui/WelcomeFragment.kt
 
 Logika: Tento fragment slouží jako "brána" do aplikace. Při svém vytvoření zkontroluje, zda už uživatel zadal své jméno. Pokud ano, okamžitě ho přesměruje na hlavní obrazovku. Pokud ne, zobrazí se formulář.
 
-
+```
 class WelcomeFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,6 +80,8 @@ class WelcomeFragment : Fragment() {
     
     // ... zbytek kódu pro uložení dat po kliknutí na tlačítko ...
 }
+```
+
 
 **Na co se mohou ptát:**
 
@@ -98,6 +101,7 @@ Kde: app/src/main/java/com/example/myapp100semestralka/ui/MainViewModel.kt
 
 Logika: ViewModel má za úkol komunikovat s databází a připravit data pro zobrazení. Používá Flow z databáze a převádí ho na LiveData, které může Fragment snadno "pozorovat".
 
+```
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val foodItemDao: FoodItemDao
@@ -124,6 +128,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 }
+```
+
 
 MainFragment.kt - Zobrazení dat
 
@@ -131,6 +137,7 @@ Kde: app/src/main/java/com/example/myapp100semestralka/ui/MainFragment.kt
 
 Logika: Fragment je "hloupý". Jeho jediným úkolem je "pozorovat" LiveData z ViewModelu a když přijdou nová data, předat je adaptéru, který zařídí zobrazení.
 
+```
 class MainFragment : Fragment() {
 
     private val viewModel: MainViewModel by viewModels()
@@ -153,6 +160,7 @@ class MainFragment : Fragment() {
         }
     }
 }
+```
 
 **Na co se mohou ptát:**
 
@@ -176,6 +184,8 @@ Kde: app/src/main/java/com/example/myapp100semestralka/ui/FoodAdapter.kt
 Logika: Adapter je most mezi daty a RecyclerView. Dědíme z ListAdapter, což je moderní verze, která umí velmi efektivně počítat rozdíly mezi starým a novým seznamem dat pomocí DiffUtil.
 
 // V konstruktoru přijímáme "lambda funkci", která se má spustit, když se klikne na smazání.
+
+```
 class FoodAdapter(private val onDeleteClicked: (FoodItem) -> Unit) 
     : ListAdapter<FoodItem, FoodAdapter.FoodViewHolder>(FoodDiffCallback()) {
 
@@ -206,6 +216,7 @@ class FoodDiffCallback : DiffUtil.ItemCallback<FoodItem>() {
         return oldItem == newItem
     }
 }
+```
 
 
 **Na co se mohou ptát:**
