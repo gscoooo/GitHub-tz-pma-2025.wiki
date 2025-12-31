@@ -10,7 +10,7 @@ Kde: app/src/main/java/com/example/myapp100semestralka/MainActivity.kt
 
 Logika: Hlavním úkolem MainActivity je hostovat NavHostFragment (kontejner pro ostatní fragmenty) a nastavit horní lištu (Toolbar/ActionBar) tak, aby spolupracovala s navigačním systémem.
 
-```
+```Kotlin
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -58,7 +58,7 @@ Kde: app/src/main/java/com/example/myapp100semestralka/ui/WelcomeFragment.kt
 
 Logika: Tento fragment slouží jako "brána" do aplikace. Při svém vytvoření zkontroluje, zda už uživatel zadal své jméno. Pokud ano, okamžitě ho přesměruje na hlavní obrazovku. Pokud ne, zobrazí se formulář.
 
-```
+```Kotlin
 class WelcomeFragment : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -101,7 +101,7 @@ Kde: app/src/main/java/com/example/myapp100semestralka/ui/MainViewModel.kt
 
 Logika: ViewModel má za úkol komunikovat s databází a připravit data pro zobrazení. Používá Flow z databáze a převádí ho na LiveData, které může Fragment snadno "pozorovat".
 
-```
+```Kotlin
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val foodItemDao: FoodItemDao
@@ -137,7 +137,7 @@ Kde: app/src/main/java/com/example/myapp100semestralka/ui/MainFragment.kt
 
 Logika: Fragment je "hloupý". Jeho jediným úkolem je "pozorovat" LiveData z ViewModelu a když přijdou nová data, předat je adaptéru, který zařídí zobrazení.
 
-```
+```Kotlin
 class MainFragment : Fragment() {
 
     private val viewModel: MainViewModel by viewModels()
@@ -185,7 +185,7 @@ Logika: Adapter je most mezi daty a RecyclerView. Dědíme z ListAdapter, což j
 
 // V konstruktoru přijímáme "lambda funkci", která se má spustit, když se klikne na smazání.
 
-```
+```Kotlin
 class FoodAdapter(private val onDeleteClicked: (FoodItem) -> Unit) 
     : ListAdapter<FoodItem, FoodAdapter.FoodViewHolder>(FoodDiffCallback()) {
 
