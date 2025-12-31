@@ -32,9 +32,10 @@ Než se ponoříme do kódu, pojďme si vysvětlit klíčové koncepty, na kter�
 
 Toto je první a jediná aktivita, která se spustí. Jejím úkolem je připravit "jeviště" pro naše fragmenty.
 
+   // soubor: app/src/main/java/com/example/myapp017vanocni/MainActivity.kt
 
-// soubor: app/src/main/java/com/example/myapp017vanocni/MainActivity.kt
 class MainActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityMainBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
