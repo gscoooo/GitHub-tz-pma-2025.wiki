@@ -5,11 +5,11 @@ Zde jsou vysvětleny klíčové části kódu a principy, na kterých aplikace s
 
 ViewBinding zjednodušuje práci s UI komponentami. Místo manuálního hledání každého prvku pomocí findViewById nám ViewBinding vygeneruje třídu, která obsahuje přímé reference na všechny komponenty s definovaným android:id.
 
-### - Aktivace v build.gradle.kts:
+- Aktivace v build.gradle.kts:
     
 <img width="215" height="100" alt="Snímek obrazovky 2025-12-31 v 14 43 45" src="https://github.com/user-attachments/assets/1d3930ff-4e77-4ab9-a18d-4c82ee201c30" />
 
-### - Použití v MainActivity.kt:
+- Použití v MainActivity.kt:
 
 <img width="538" height="224" alt="Snímek obrazovky 2025-12-31 v 14 44 17" src="https://github.com/user-attachments/assets/6db488f7-38ce-4852-964a-e99ec94c612c" />
 
