@@ -6,8 +6,8 @@ Vítejte na wiki stránce naší jednoduché aplikace pro správu vánočních p
 
 Aplikace má dvě základní obrazovky:
 
-**1.Seznam přání:** Zobrazí všechna přání, která jste přidali.
-**2.Přidat přání:** Umožní vám napsat a uložit nové přání.
+**1. Seznam přání:** Zobrazí všechna přání, která jste přidali.
+**2. Přidat přání:** Umožní vám napsat a uložit nové přání.
 
 Data (přání) se trvale ukládají do paměti telefonu, takže po opětovném spuštění aplikace o ně nepřijdete.
 
@@ -80,7 +80,6 @@ Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) m
 <!-- soubor: app/src/main/res/navigation/nav_graph.xml -->
 <navigation ...
     app:startDestination="@id/wishListFragment">
-
     <!-- Definice první obrazovky -->
     <fragment
         android:id="@+id/wishListFragment"
@@ -99,9 +98,9 @@ Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) m
         android:label="Přidat přání" />
 </navigation>
 
-- app:startDestination: Určuje, která obrazovka se zobrazí jako první po spuštění.
-- <fragment>: Definuje jednu obrazovku. Atribut android:label určuje text, který se zobrazí v horní liště.
-- <action>: Definuje možný přechod. Zde říkáme, že z wishListFragment je možné se dostat na addWishFragment.
+app:startDestination: Určuje, která obrazovka se zobrazí jako první po spuštění.
+<fragment>: Definuje jednu obrazovku. Atribut android:label určuje text, který se zobrazí v horní liště.
+<action>: Definuje možný přechod. Zde říkáme, že z wishListFragment je možné se dostat na addWishFragment.
 
 ### 3.3. WishListFragment.kt - Obrazovka se seznamem přání
 
