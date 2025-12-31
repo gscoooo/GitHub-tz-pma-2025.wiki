@@ -20,9 +20,9 @@ Než se ponoříme do kódu, pojďme si vysvětlit klíčové koncepty, na kter�
 
 - View Binding: Moderní a bezpečný způsob, jak v Kotlin kódu přistupovat k prvkům v XML layoutu (tlačítkům, textovým polím atd.). Nahrazuje starší a méně bezpečný findViewById.•DataStore s Protocol Buffers (Protobuf): Moderní způsob ukládání dat.
 
-* - DataStore: Knihovna pro asynchronní (neblokující) ukládání malého množství dat.
+* DataStore: Knihovna pro asynchronní (neblokující) ukládání malého množství dat.
 
-* - Protobuf: Formát pro strukturovaná data. Je rychlejší a efektivnější než starší formáty jako JSON nebo XML.
+* Protobuf: Formát pro strukturovaná data. Je rychlejší a efektivnější než starší formáty jako JSON nebo XML.
 
 - Coroutines (Korutiny): Nástroj pro zjednodušení asynchronního programování. Ukládání dat na disk je operace, která může chvíli trvat. Aby nám "nezamrzla" aplikace, musíme ji provést na pozadí, a korutiny nám to výrazně usnadňují.
 
