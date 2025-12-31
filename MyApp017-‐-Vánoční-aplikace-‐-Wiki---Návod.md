@@ -188,4 +188,31 @@ Tyto tři soubory společně tvoří náš systém pro ukládání dat.
 
 **1.wish_list.proto (Definice struktury)**
 
+    // soubor: app/src/main/proto/wish_list.proto
+    syntax = "proto3";
+    // ...
+    message WishList {
+      repeated string wishes = 1;
+    }
+    
 
+Zde jednoduše říkáme, že budeme ukládat objekt WishList, který v sobě obsahuje opakující se (seznam) textových řetězců (string) s názvem wishes.
+
+**2.WishListSerializer.kt (Překladač)** Tento objekt říká DataStore, jak má náš WishList objekt převést na bajty pro uložení do souboru a naopak. Je to technický "lepicí kód", který zajišťuje komunikaci mezi naším Kotlin objektem a souborem na disku.
+
+**3.AppDataStore.kt (Instance DataStore)**
+
+    // soubor: app/src/main/java/com/example/myapp017vanocni/AppDataStore.kt
+    
+    // Vytvoří jedinou instanci DataStore pro celou aplikaci
+    val Context.wishListStore: DataStore<WishList> by dataStore(
+        fileName = "wish_list.pb",
+        serializer = WishListSerializer
+    )
+    
+
+Toto je klíčový soubor, který vytváří jedinou instanci (singleton) našeho DataStore. Tím, že je definována na jednom místě, máme jistotu, že všechny části aplikace přistupují ke stejnému souboru (wish_list.pb) a používají stejný "překladač" (WishListSerializer).
+
+## 4. Shrnutí
+
+Aplikace "Přání Ježíškovi" je postavena na moderních principech vývoje pro Android. Využívá architekturu s jednou aktivitou, navigaci mezi obrazovkami řeší pomocí Navigation Component a pro trvalé uložení dat slouží DataStore s Protocol Buffers. Kód je psán s důrazem na bezpečnost (View Binding) a efektivitu (asynchronní operace pomocí korutin).
