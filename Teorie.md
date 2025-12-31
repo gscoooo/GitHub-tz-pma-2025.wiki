@@ -11,6 +11,7 @@ FrameLayout: Jednoduchý, prvky se vrství na sebe (Z-index).
 Kód (XML - ConstraintLayout):
 
 XML
+<pre>
 <androidx.constraintlayout.widget.ConstraintLayout 
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -26,7 +27,7 @@ XML
         app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-
+</pre>
 
 **2. Activity (Aktivita)**
 
