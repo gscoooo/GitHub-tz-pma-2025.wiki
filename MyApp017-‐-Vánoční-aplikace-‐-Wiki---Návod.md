@@ -104,9 +104,9 @@ Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) m
 ```
 
 
-**app:startDestination: **Určuje, která obrazovka se zobrazí jako první po spuštění.
-**<fragment>:** Definuje jednu obrazovku. Atribut android:label určuje text, který se zobrazí v horní liště.
-**<action>: **Definuje možný přechod. Zde říkáme, že z wishListFragment je možné se dostat na addWishFragment.
+app:startDestination: Určuje, která obrazovka se zobrazí jako první po spuštění.
+<fragment>: Definuje jednu obrazovku. Atribut android:label určuje text, který se zobrazí v horní liště.
+<action>: Definuje možný přechod. Zde říkáme, že z wishListFragment je možné se dostat na addWishFragment.
 
 ### 3.3. WishListFragment.kt - Obrazovka se seznamem přání
 
@@ -147,13 +147,13 @@ class WishListFragment : Fragment() {
 
 **Co se zde děje:**
 
-**1.repeatOnLifecycle: **Toto je moderní a bezpečný způsob, jak spouštět kód, který pracuje s daty. Zaručí, že se data načítají jen tehdy, když je obrazovka viditelná, a že se kód pro zobrazení dat spustí na správném (hlavním) vlákně.
+1.repeatOnLifecycle: Toto je moderní a bezpečný způsob, jak spouštět kód, který pracuje s daty. Zaručí, že se data načítají jen tehdy, když je obrazovka viditelná, a že se kód pro zobrazení dat spustí na správném (hlavním) vlákně.
 
-**2.wishListStore.data:** Začneme "poslouchat" proud dat z našeho DataStore.
+2.wishListStore.data: Začneme "poslouchat" proud dat z našeho DataStore.
 
-**3.collect:** Tento blok kódu se provede pokaždé, když DataStore ohlásí změnu (a také poprvé při spuštění). Zde vezmeme seznam přání a zobrazíme ho v TextView.
+3.collect: Tento blok kódu se provede pokaždé, když DataStore ohlásí změnu (a také poprvé při spuštění). Zde vezmeme seznam přání a zobrazíme ho v TextView.
 
-**4.setOnClickListener:** Po kliknutí na plovoucí tlačítko zavoláme navigate a pomocí ID akce z nav_graph.xml přejdeme na obrazovku pro přidání přání.
+4.setOnClickListener: Po kliknutí na plovoucí tlačítko zavoláme navigate a pomocí ID akce z nav_graph.xml přejdeme na obrazovku pro přidání přání.
 
 
 
@@ -191,11 +191,11 @@ class AddWishFragment : Fragment() {
 
 **Co se zde děje:**
 
-**1.lifecycleScope.launch:** Protože ukládání dat je operace, která nesmí blokovat UI, spouštíme ji v korutině na pozadí.
+1.lifecycleScope.launch: Protože ukládání dat je operace, která nesmí blokovat UI, spouštíme ji v korutině na pozadí.
 
-**2.updateData: **Toto je hlavní metoda pro změnu dat v DataStore. Funguje transakčně: vezme aktuální stav (it), vytvoří jeho modifikovatelnou kopii (toBuilder), přidá nové přání (addWishes) a vytvoří finální novou verzi (build), která se uloží.
+2.updateData: Toto je hlavní metoda pro změnu dat v DataStore. Funguje transakčně: vezme aktuální stav (it), vytvoří jeho modifikovatelnou kopii (toBuilder), přidá nové přání (addWishes) a vytvoří finální novou verzi (build), která se uloží.
 
-**3.popBackStack:** Po uložení se vrátíme na předchozí obrazovku v navigačním grafu, což je náš seznam přání.
+3.popBackStack: Po uložení se vrátíme na předchozí obrazovku v navigačním grafu, což je náš seznam přání.
 
 
 
