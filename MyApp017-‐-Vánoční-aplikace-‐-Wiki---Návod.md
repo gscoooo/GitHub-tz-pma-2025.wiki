@@ -32,11 +32,9 @@ Než se ponoříme do kódu, pojďme si vysvětlit klíčové koncepty, na kter�
 ### 3.1. MainActivity.kt - Vstupní brána aplikace
 
 Toto je první a jediná aktivita, která se spustí. Jejím úkolem je připravit "jeviště" pro naše fragmenty.
-
+```Kotlin
    // soubor: app/src/main/java/com/example/myapp017vanocni/MainActivity.kt
 
-
-```Kotlin
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
