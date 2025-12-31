@@ -20,9 +20,9 @@ Než se ponoříme do kódu, pojďme si vysvětlit klíčové koncepty, na kter�
 
 - View Binding: Moderní a bezpečný způsob, jak v Kotlin kódu přistupovat k prvkům v XML layoutu (tlačítkům, textovým polím atd.). Nahrazuje starší a méně bezpečný findViewById.•DataStore s Protocol Buffers (Protobuf): Moderní způsob ukládání dat.
 
-* DataStore: Knihovna pro asynchronní (neblokující) ukládání malého množství dat.
+> * DataStore: Knihovna pro asynchronní (neblokující) ukládání malého množství dat.
 
-* Protobuf: Formát pro strukturovaná data. Je rychlejší a efektivnější než starší formáty jako JSON nebo XML.
+> * Protobuf: Formát pro strukturovaná data. Je rychlejší a efektivnější než starší formáty jako JSON nebo XML.
 
 - Coroutines (Korutiny): Nástroj pro zjednodušení asynchronního programování. Ukládání dat na disk je operace, která může chvíli trvat. Aby nám "nezamrzla" aplikace, musíme ji provést na pozadí, a korutiny nám to výrazně usnadňují.
 
@@ -32,10 +32,9 @@ Než se ponoříme do kódu, pojďme si vysvětlit klíčové koncepty, na kter�
 
 Toto je první a jediná aktivita, která se spustí. Jejím úkolem je připravit "jeviště" pro naše fragmenty.
 
+
 // soubor: app/src/main/java/com/example/myapp017vanocni/MainActivity.kt
-
 class MainActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,9 +66,12 @@ class MainActivity : AppCompatActivity() {
 
 **Co se zde děje:**
 **1.Nastavení lišty:** Řekneme aktivitě, aby jako svou horní lištu (ActionBar) používala Toolbar z našeho XML layoutu.
-**2.Nalezení "mozku" navigace: **Najdeme si NavHostFragment, což je speciální komponenta, která spravuje zobrazování fragmentů, a získáme z ní NavController. Ten je hlavním mozkem navigace.
-**3.Propojení: **Propojíme lištu s NavController. Díky tomu se v liště automaticky zobrazí název aktuální obrazovky a šipka zpět.
-**4.Funkce šipky zpět: **Zajistíme, aby kliknutí na šipku zpět v liště provedlo navigaci na předchozí obrazovku.
+
+**2.Nalezení "mozku" navigace:** Najdeme si NavHostFragment, což je speciální komponenta, která spravuje zobrazování fragmentů, a získáme z ní NavController. Ten je hlavním mozkem navigace.
+
+**3.Propojení:** Propojíme lištu s NavController. Díky tomu se v liště automaticky zobrazí název aktuální obrazovky a šipka zpět.
+
+**4.Funkce šipky zpět:** Zajistíme, aby kliknutí na šipku zpět v liště provedlo navigaci na předchozí obrazovku.
 
 ### 3.2. nav_graph.xml - Mapa aplikace
 
