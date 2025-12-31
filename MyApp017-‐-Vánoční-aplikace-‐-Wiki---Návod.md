@@ -63,3 +63,129 @@ class MainActivity : AppCompatActivity() {
         return navController.navigateUp() || super.onSupportNavigateUp()
     }
 }
+
+
+**Co se zde děje:**
+**1.Nastavení lišty:** Řekneme aktivitě, aby jako svou horní lištu (ActionBar) používala Toolbar z našeho XML layoutu.
+**2.Nalezení "mozku" navigace: **Najdeme si NavHostFragment, což je speciální komponenta, která spravuje zobrazování fragmentů, a získáme z ní NavController. Ten je hlavním mozkem navigace.
+**3.Propojení: **Propojíme lištu s NavController. Díky tomu se v liště automaticky zobrazí název aktuální obrazovky a šipka zpět.
+**4.Funkce šipky zpět: **Zajistíme, aby kliknutí na šipku zpět v liště provedlo navigaci na předchozí obrazovku.
+
+### 3.2. nav_graph.xml - Mapa aplikace
+
+Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) mezi nimi.
+
+<!-- soubor: app/src/main/res/navigation/nav_graph.xml -->
+
+<navigation ...
+    app:startDestination="@id/wishListFragment">
+
+    <!-- Definice první obrazovky -->
+    <fragment
+        android:id="@+id/wishListFragment"
+        android:name="com.example.myapp017vanocni.WishListFragment"
+        android:label="Přání Ježíškovi" >
+        <!-- Definice přechodu z první na druhou obrazovku -->
+        <action
+            android:id="@+id/action_wishListFragment_to_addWishFragment"
+            app:destination="@id/addWishFragment" />
+    </fragment>
+
+    <!-- Definice druhé obrazovky -->
+    <fragment
+        android:id="@+id/addWishFragment"
+        android:name="com.example.myapp017vanocni.AddWishFragment"
+        android:label="Přidat přání" />
+
+</navigation>
+
+- app:startDestination: Určuje, která obrazovka se zobrazí jako první po spuštění.
+- <fragment>: Definuje jednu obrazovku. Atribut android:label určuje text, který se zobrazí v horní liště.
+- <action>: Definuje možný přechod. Zde říkáme, že z wishListFragment je možné se dostat na addWishFragment.
+
+### 3.3. WishListFragment.kt - Obrazovka se seznamem přání
+
+Toto je kód pro naši hlavní obrazovku.
+
+// soubor: app/src/main/java/com/example/myapp017vanocni/WishListFragment.kt
+
+class WishListFragment : Fragment() {
+    // ... proměnné pro View Binding ...
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // 1. Bezpečné a efektivní spuštění sběru dat
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                // 2. Začneme poslouchat změny v DataStore
+                requireContext().wishListStore.data
+                    .catch { exception -> /* ... ošetření chyb ... */ }
+                    .collect { wishList ->
+                        // 3. Tento blok se zavolá vždy, když se data změní
+                        if (wishList.wishesList.isEmpty()) {
+                            binding.wishesText.text = "Zatím žádná přání."
+                        } else {
+                            binding.wishesText.text = wishList.wishesList.joinToString("\n- ", "- ")
+                        }
+                    }
+            }
+        }
+
+        // 4. Nastavení listeneru na tlačítko
+        binding.addWishButton.setOnClickListener {
+            findNavController().navigate(R.id.action_wishListFragment_to_addWishFragment)
+        }
+    }
+    // ...
+}
+
+**Co se zde děje:**
+**1.repeatOnLifecycle: **Toto je moderní a bezpečný způsob, jak spouštět kód, který pracuje s daty. Zaručí, že se data načítají jen tehdy, když je obrazovka viditelná, a že se kód pro zobrazení dat spustí na správném (hlavním) vlákně.
+**2.wishListStore.data:** Začneme "poslouchat" proud dat z našeho DataStore.
+**3.collect:** Tento blok kódu se provede pokaždé, když DataStore ohlásí změnu (a také poprvé při spuštění). Zde vezmeme seznam přání a zobrazíme ho v TextView.
+**4.setOnClickListener:** Po kliknutí na plovoucí tlačítko zavoláme navigate a pomocí ID akce z nav_graph.xml přejdeme na obrazovku pro přidání přání.
+
+### 3.4. AddWishFragment.kt - Obrazovka pro přidání přání
+
+Zde uživatel napíše své přání a uloží ho.
+
+// soubor: app/src/main/java/com/example/myapp017vanocni/AddWishFragment.kt
+
+class AddWishFragment : Fragment() {
+    // ... proměnné pro View Binding ...
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.saveButton.setOnClickListener {
+            val wishText = binding.wishInput.text.toString()
+
+            if (wishText.isNotBlank()) {
+                // 1. Spustíme korutinu pro uložení
+                lifecycleScope.launch {
+                    // 2. Aktualizujeme data v DataStore
+                    requireContext().wishListStore.updateData {
+                        it.toBuilder().addWishes(wishText).build()
+                    }
+                    // 3. Vrátíme se na předchozí obrazovku
+                    findNavController().popBackStack()
+                }
+            }
+        }
+    }
+    // ...
+}
+
+**Co se zde děje:**
+**1.lifecycleScope.launch:** Protože ukládání dat je operace, která nesmí blokovat UI, spouštíme ji v korutině na pozadí.
+**2.updateData: **Toto je hlavní metoda pro změnu dat v DataStore. Funguje transakčně: vezme aktuální stav (it), vytvoří jeho modifikovatelnou kopii (toBuilder), přidá nové přání (addWishes) a vytvoří finální novou verzi (build), která se uloží.
+**3.popBackStack:** Po uložení se vrátíme na předchozí obrazovku v navigačním grafu, což je náš seznam přání.
+
+### 3.5. Soubory pro ukládání dat (DataStore & Protobuf)
+
+Tyto tři soubory společně tvoří náš systém pro ukládání dat.
+
+**1.wish_list.proto (Definice struktury)**
+
+
