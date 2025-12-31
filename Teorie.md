@@ -26,6 +26,7 @@ Kód (XML - ConstraintLayout):
         app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+```
 
 **2. Activity (Aktivita)**
 
@@ -39,7 +40,7 @@ Klíčová metoda: onCreate() – zde se inicializuje UI (setContentView).
 Shutterstock
 Kód (Kotlin):
 
-Kotlin
+```Kotlin
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +49,7 @@ class MainActivity : AppCompatActivity() {
         // Zde inicializuješ logiku
     }
 }
-
+```
 
 **3. Fragments (Fragmenty)**
 
@@ -60,7 +61,7 @@ Má vlastní životní cyklus, který je vázaný na životní cyklus Aktivity.
 
 Kód (Kotlin):
 
-Kotlin
+```Kotlin
 class MujFragment : Fragment(R.layout.fragment_muj) {
     
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -68,7 +69,7 @@ class MujFragment : Fragment(R.layout.fragment_muj) {
         // Práce s prvky uvnitř fragmentu
     }
 }
-
+```
 
 **4. Intent (Záměr)**
 
@@ -80,37 +81,31 @@ Implicitní Intent: Říkáš "chci udělat akci" (např. otevřít web, vyfotit
 
 Kód (Spuštění nové aktivity):
 
-Kotlin
+```Kotlin
 val intent = Intent(this, DruhaActivity::class.java)
 intent.putExtra("KLIC_DAT", "Nějaká hodnota") // Předání dat
 startActivity(intent)
-
+```
 
 **5. Toast vs. Snackbar**
 
 Slouží k zobrazení krátkých informací uživateli.
 
-Toast:
-
-Jednoduchá "bublina", která se objeví a sama zmizí.
+Toast: Jednoduchá "bublina", která se objeví a sama zmizí.
 
 Nelze s ní interagovat.
 
-Kotlin
+```Kotlin
 Toast.makeText(context, "Uloženo!", Toast.LENGTH_SHORT).show()
-Snackbar:
+```
 
-Modernější, zobrazuje se dole.
+Snackbar: Modernější, zobrazuje se dole. Může obsahovat akční tlačítko (např. "UNDO" / "ZPĚT"). Je vázaný na konkrétní View.
 
-Může obsahovat akční tlačítko (např. "UNDO" / "ZPĚT").
-
-Je vázaný na konkrétní View.
-
-Kotlin
+```Kotlin
 Snackbar.make(view, "Položka smazána", Snackbar.LENGTH_LONG)
     .setAction("ZPĚT") { /* kód pro vrácení akce */ }
     .show()
-
+```
 
 **6. SharedPreferences vs. DataStore**
 
@@ -122,26 +117,22 @@ Ukládá data jako Key-Value páry.
 
 API je jednoduché, ale operace na hlavním vlákně mohou blokovat UI (i když apply() je asynchronní).
 
-Kotlin
+```Kotlin
 val sharedPref = getSharedPreferences("MojeNastaveni", Context.MODE_PRIVATE)
 // Zápis
 sharedPref.edit().putString("username", "Pepa").apply()
 // Čtení
 val user = sharedPref.getString("username", "Neznámý")
-DataStore (Novější - Jetpack):
+```
 
-Náhrada za SharedPreferences.
+DataStore (Novější - Jetpack): Náhrada za SharedPreferences. Běží na Coroutines a Flow (asynchronní, neblokuje UI). Typová bezpečnost (Type-safe) s Proto DataStore nebo Key-Value s Preferences DataStore.
 
-Běží na Coroutines a Flow (asynchronní, neblokuje UI).
-
-Typová bezpečnost (Type-safe) s Proto DataStore nebo Key-Value s Preferences DataStore.
-
-Kotlin
+```Kotlin
 // Příklad použití (zjednodušeně)
 context.dataStore.edit { settings ->
     settings[EXAMPLE_KEY] = true
 }
-
+```
 
 **7. Tvorba navigace (Navigation Component)**
 
@@ -155,10 +146,10 @@ NavHostFragment: Místo v layoutu, kde se střídají fragmenty.
 
 Kód (Kotlin):
 
-Kotlin
+```Kotlin
 // Přechod na jinou obrazovku
 findNavController().navigate(R.id.action_home_to_detail)
-
+```
 
 **8. Room (Databáze)**
 
@@ -172,7 +163,7 @@ Database: Hlavní bod, který drží databázi.
 
 Kód:
 
-Kotlin
+```Kotlin
 // 1. Entity
 @Entity
 data class User(@PrimaryKey val uid: Int, val name: String)
@@ -186,7 +177,7 @@ interface UserDao {
     @Insert
     suspend fun insert(user: User)
 }
-
+```
 
 **9. Kotlin Coroutines (Korutiny)**
 
@@ -200,7 +191,7 @@ Dispatchers: Určují vlákno (IO pro databáze/síť, Main pro UI).
 
 Kód:
 
-Kotlin
+```Kotlin
 // Ve ViewModelu
 viewModelScope.launch(Dispatchers.IO) {
     // Tady běží kód na pozadí (např. dotaz do Room DB)
@@ -210,7 +201,7 @@ viewModelScope.launch(Dispatchers.IO) {
         // Tady aktualizujeme UI s načtenými daty
     }
 }
-
+```
 
 **10. Firebase a Firestore**
 
@@ -226,7 +217,7 @@ Hlavní výhoda: Real-time updates (když se změní data na serveru, aplikace s
 
 Kód (Přidání dat):
 
-Kotlin
+```Kotlin
 val db = Firebase.firestore
 val user = hashMapOf("first" to "Ada", "last" to "Lovelace")
 
@@ -238,3 +229,4 @@ db.collection("users")
     .addOnFailureListener { e ->
         Log.w(TAG, "Error adding document", e)
     }
+```
