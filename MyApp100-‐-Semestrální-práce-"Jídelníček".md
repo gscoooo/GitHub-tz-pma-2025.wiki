@@ -2,7 +2,7 @@
 
 ## 1. Struktura a architektura
 
-- **Jedna Aktivita, Více Fragmentů: **
+**Jedna Aktivita, Více Fragmentů: **
 Aplikace používá moderní "Single-Activity Architecture". To znamená, že máme pouze jednu hlavní MainActivity a všechny jednotlivé obrazovky (WelcomeFragment, MainFragment, AddFoodFragment) jsou tzv. Fragmenty, které se vyměňují v jednom kontejneru uvnitř této aktivity. Je to efektivní a doporučený přístup.•Navigation Component: Pro navigaci (přechody) mezi těmito fragmenty se využívá knihovna Navigation Component.
 
 - Všechny obrazovky a přechody mezi nimi jsou vizuálně definovány v souboru navigation/nav_graph.xml.
