@@ -36,7 +36,6 @@ Toto je první a jediná aktivita, která se spustí. Jejím úkolem je připrav
 // soubor: app/src/main/java/com/example/myapp017vanocni/MainActivity.kt
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -60,7 +59,7 @@ class MainActivity : AppCompatActivity() {
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
         return navController.navigateUp() || super.onSupportNavigateUp()
-    }
+    }}
 
 
 **Co se zde děje:**
@@ -78,7 +77,6 @@ class MainActivity : AppCompatActivity() {
 Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) mezi nimi.
 
 <!-- soubor: app/src/main/res/navigation/nav_graph.xml -->
-
 <navigation ...
     app:startDestination="@id/wishListFragment">
 
@@ -98,7 +96,6 @@ Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) m
         android:id="@+id/addWishFragment"
         android:name="com.example.myapp017vanocni.AddWishFragment"
         android:label="Přidat přání" />
-
 </navigation>
 
 - app:startDestination: Určuje, která obrazovka se zobrazí jako první po spuštění.
