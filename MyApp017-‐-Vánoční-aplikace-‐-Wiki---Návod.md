@@ -36,7 +36,7 @@ Toto je první a jediná aktivita, která se spustí. Jejím úkolem je připrav
    // soubor: app/src/main/java/com/example/myapp017vanocni/MainActivity.kt
 
 
-
+```Kotlin
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         val navController = navHostFragment.navController
         return navController.navigateUp() || super.onSupportNavigateUp()
     }}
-
+```
 
 
 **Co se zde děje:**
@@ -82,6 +82,7 @@ class MainActivity : AppCompatActivity() {
 
 Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) mezi nimi.
 
+```XML
 <!-- soubor: app/src/main/res/navigation/nav_graph.xml -->
 <navigation ...
     app:startDestination="@id/wishListFragment">
@@ -102,7 +103,7 @@ Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) m
         android:name="com.example.myapp017vanocni.AddWishFragment"
         android:label="Přidat přání" />
 </navigation>
-
+```
 
 
 **app:startDestination: **Určuje, která obrazovka se zobrazí jako první po spuštění.
@@ -113,6 +114,7 @@ Tento soubor vizuálně popisuje všechny obrazovky (fragmenty) a cesty (akce) m
 
 Toto je kód pro naši hlavní obrazovku.
 
+```Kotlin
 // soubor: app/src/main/java/com/example/myapp017vanocni/WishListFragment.kt
 class WishListFragment : Fragment() {
     // ... proměnné pro View Binding ...
@@ -143,7 +145,7 @@ class WishListFragment : Fragment() {
     }
     // ...
 }
-
+```
 
 **Co se zde děje:**
 
@@ -161,6 +163,7 @@ class WishListFragment : Fragment() {
 
 Zde uživatel napíše své přání a uloží ho.
 
+```Kotlin
 // soubor: app/src/main/java/com/example/myapp017vanocni/AddWishFragment.kt
 class AddWishFragment : Fragment() {
     // ... proměnné pro View Binding ...
@@ -186,7 +189,7 @@ class AddWishFragment : Fragment() {
     }
     // ...
 }
-
+```
 
 **Co se zde děje:**
 
@@ -204,13 +207,14 @@ Tyto tři soubory společně tvoří náš systém pro ukládání dat.
 
 **1.wish_list.proto (Definice struktury)**
 
+```Kotlin
     // soubor: app/src/main/proto/wish_list.proto
     syntax = "proto3";
     // ...
     message WishList {
       repeated string wishes = 1;
     }
-    
+```
 
 Zde jednoduše říkáme, že budeme ukládat objekt WishList, který v sobě obsahuje opakující se (seznam) textových řetězců (string) s názvem wishes.
 
@@ -220,12 +224,13 @@ Zde jednoduše říkáme, že budeme ukládat objekt WishList, který v sobě ob
 
     // soubor: app/src/main/java/com/example/myapp017vanocni/AppDataStore.kt
     
+```Kotlin
     // Vytvoří jedinou instanci DataStore pro celou aplikaci
     val Context.wishListStore: DataStore<WishList> by dataStore(
         fileName = "wish_list.pb",
         serializer = WishListSerializer
     )
-    
+```    
 
 Toto je klíčový soubor, který vytváří jedinou instanci (singleton) našeho DataStore. Tím, že je definována na jednom místě, máme jistotu, že všechny části aplikace přistupují ke stejnému souboru (wish_list.pb) a používají stejný "překladač" (WishListSerializer).
 
